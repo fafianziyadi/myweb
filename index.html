@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#203c2e">
+  <title>SatwaKita — Kenali, Jaga, Lestarikan</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="header">
+  <a href="#beranda" class="brand" aria-label="SatwaKita, beranda">
+    <svg class="komodo-logo" viewBox="0 0 64 64" role="img" aria-label="Ilustrasi komodo">
+      <path d="M7 28 16 23 23 14 36 12 44 19 55 22 61 29 53 34 43 33 38 40 27 43 19 38 11 40 4 34Z" fill="currentColor"/>
+      <path d="M22 17 17 7 28 13M39 15 48 7 46 21" fill="currentColor"/>
+      <path d="M53 28 63 25 57 32" fill="currentColor"/>
+      <path d="M20 39 17 50 26 46M37 39 42 48 33 44" fill="currentColor"/>
+      <circle cx="46" cy="24" r="2.5" fill="#fbfaf4"/>
+      <circle cx="46.5" cy="24" r="1.1" fill="#203c2e"/>
+    </svg>
+    <span class="brand-copy">
+      <span>Satwa<span class="brand-light">Kita</span></span>
+      <small>KENALI · JAGA · LESTARIKAN</small>
+    </span>
+  </a>
+
+  <nav class="navigation" aria-label="Navigasi utama">
+    <a href="#beranda">Beranda</a>
+    <a href="#jelajah">Jelajahi Satwa</a>
+    <a href="#tentang">Tentang</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="beranda">
+    <div class="hero-background"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-leaf leaf-one">❧</div>
+    <div class="hero-leaf leaf-two">❧</div>
+
+    <div class="hero-content">
+      <span class="hero-label">🐾 &nbsp; KEKAYAAN FAUNA NUSANTARA</span>
+      <h1>Alam punya cerita.<em>Kenali penghuninya.</em></h1>
+      <p>
+        Temukan keunikan hewan endemik Indonesia, dari hutan tropis
+        hingga pulau-pulau terpencil. Setiap satwa punya cerita
+        yang layak kita jaga.
+      </p>
+    </div>
+
+    <div class="hero-caption">
+      <span>KEINDAHAN ALAM · KEKAYAAN KEHIDUPAN</span>
+      <span>INDONESIA</span>
+    </div>
+  </section>
+
+  <div class="quote-strip">
+    <p>“Mengenal adalah langkah pertama untuk melestarikan.”</p>
+    <span>DARI INDONESIA, UNTUK DUNIA</span>
+  </div>
+
+  <section class="section animals-section" id="jelajah">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">JELAJAHI KEANEKARAGAMAN</span>
+        <h2>Kenalan dengan <em>satwa kita.</em></h2>
+      </div>
+      <p>
+        Temukan satwa khas Indonesia dan pelajari habitat,
+        kebiasaan, serta fakta uniknya.
+      </p>
+    </div>
+
+    <div class="search-row">
+      <label class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search"
+          placeholder="Cari nama satwa, pulau, atau habitat..."
+          autocomplete="off">
+        <button type="button" class="clear-search" id="clearSearch"
+          aria-label="Hapus pencarian" hidden>×</button>
+      </label>
+      <span class="result-count" id="resultCount" aria-live="polite">12 satwa</span>
+    </div>
+
+    <div class="filters" id="filters" aria-label="Filter kategori satwa">
+      <button class="filter active" type="button" data-category="Semua">Semua satwa</button>
+      <button class="filter" type="button" data-category="Mamalia">Mamalia</button>
+      <button class="filter" type="button" data-category="Burung">Burung</button>
+      <button class="filter" type="button" data-category="Reptil">Reptil</button>
+      <button class="filter" type="button" data-category="Primata">Primata</button>
+      <button class="filter" type="button" data-category="Amfibi">Amfibi</button>
+    </div>
+
+    <div class="animal-grid" id="animalGrid"></div>
+
+    <div class="no-results" id="noResults" hidden>
+      <span>🍃</span>
+      <h3>Satwa tidak ditemukan</h3>
+      <p>Coba kata kunci atau kategori lainnya.</p>
+    </div>
+  </section>
+
+  <section class="about-section" id="tentang">
+    <div class="about-decoration" aria-hidden="true">❧</div>
+    <div class="about-content">
+      <span class="eyebrow">KENALI · JAGA · LESTARIKAN</span>
+      <h2>Rumah bagi <em>kehidupan.</em></h2>
+      <p>
+        SatwaKita mengajak kita mengenal kekayaan satwa Indonesia.
+        Dengan memahami hewan dan habitatnya, kita bisa ikut
+        menumbuhkan kepedulian terhadap alam dan upaya pelestariannya.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <a href="#beranda" class="footer-brand">Satwa<span>Kita</span></a>
+  <p>Jaga satwa, jaga cerita alam Nusantara.</p>
+  <span>© SatwaKita</span>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+  <article class="modal" role="dialog" aria-modal="true"
+    aria-labelledby="modalTitle" aria-describedby="modalDescription">
+
+    <div class="modal-photo">
+      <img id="modalImage" src="" alt="">
+      <span class="photo-caption">FAUNA NUSANTARA</span>
+    </div>
+
+    <div class="modal-details">
+      <button class="modal-close" id="modalClose"
+        type="button" aria-label="Tutup detail satwa">×</button>
+
+      <span class="modal-category" id="modalCategory"></span>
+      <h2 id="modalTitle"></h2>
+      <p class="scientific" id="modalScientific"></p>
+      <p class="modal-description" id="modalDescription"></p>
+
+      <div class="fact-grid">
+        <div>
+          <span>HABITAT</span>
+          <b id="modalHabitat"></b>
+        </div>
+        <div>
+          <span>PERSEBARAN</span>
+          <b id="modalLocation"></b>
+        </div>
+        <div>
+          <span>MAKANAN</span>
+          <b id="modalFood"></b>
+        </div>
+        <div>
+          <span>STATUS KONSERVASI</span>
+          <b id="modalStatus"></b>
+        </div>
+      </div>
+
+      <div class="fun-fact">
+        <span>✳ &nbsp; FAKTA UNIK</span>
+        <p id="modalFact"></p>
+      </div>
+
+      <p class="modal-note">
+        Informasi ini disediakan untuk edukasi. Status konservasi
+        dapat berubah mengikuti pembaruan penelitian dan penilaian
+        lembaga konservasi.
+      </p>
+    </div>
+  </article>
+</div>
+
+</body>
+</html>
